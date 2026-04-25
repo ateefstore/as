@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATEEF STORE | Premium Digital Empire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBase: '#0a0a0c',
+                        glassBorder: 'rgba(255, 255, 255, 0.08)',
+                        glassBg: 'rgba(20, 20, 25, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0c;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Ambient Cosmic/Sunset Background Glows */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+        .glow-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #c25934; } /* Sunset Orange */
+        .glow-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: #48236a; } /* Cosmic Purple */
+        .glow-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: #d4b895; opacity: 0.3; } /* Soft Beige */
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -50px) scale(1.1); }
+        }
+
+        /* Glassmorphism Core */
+        .glass {
+            background: var(--glassBg, rgba(30, 30, 35, 0.35));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .glass:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 45px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-btn {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+        }
+
+        /* Animations */
+        .float-fast { animation: float 3s ease-in-out infinite; }
+        .float-slow { animation: float 6s ease-in-out infinite; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Special Text FX */
+        .hacker-text {
+            background: linear-gradient(to right, #d4b895, #ffffff, #d4b895);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(212, 184, 149, 0.4);
+            letter-spacing: 0.2em;
+        }
+
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#d4b895] selection:text-black">
+
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <nav class="glass fixed top-6 left-1/2 -translate-x-1/2 w-[92%] max-w-7xl z-50 px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-bold tracking-widest text-white">ATEEF STORE</div>
+        <div class="hidden lg:flex gap-8 text-sm font-medium text-gray-300">
+            <a href="#" class="hover:text-white transition">Home</a>
+            <a href="#gaming" class="hover:text-white transition">Gaming</a>
+            <a href="#websites" class="hover:text-white transition">Tools & Apps</a>
+            <a href="#clothing" class="hover:text-white transition">Store</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="glass-btn px-6 py-2 rounded-full text-sm font-semibold hover:bg-white/10 transition">Login</button>
+            <button class="lg:hidden text-xl"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-7xl mx-auto space-y-8">
+
+        <div class="text-center py-6 reveal float-slow">
+            <h2 class="hacker-text text-xl md:text-3xl font-bold uppercase">𓆰♕𓆪 ETHICAL HACKING GOD 𓆰♕𓆪</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="glass p-8 lg:p-12 lg:col-span-2 flex flex-col md:flex-row items-center justify-between relative overflow-hidden reveal">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+                
+                <div class="z-10 w-full md:w-1/2 space-y-6">
+                    <p class="text-[#d4b895] text-sm uppercase tracking-widest font-semibold">Premium Collection</p>
+                    <h1 class="text-4xl lg:text-6xl font-bold leading-tight">A&S Clothing Collection</h1>
+                    <p class="text-gray-400">Discover the new standard of premium streetwear. Minimalist design meets luxury tech.</p>
+                    <a href="https://stopover.store/@ateefstore" target="_blank" class="inline-block bg-white text-black px-8 py-3 rounded-full font-bold hover:scale-105 transition shadow-[0_0_20px_rgba(255,255,255,0.3)]">Add to Cart</a>
+                </div>
+
+                <div class="z-10 w-full md:w-1/2 mt-10 md:mt-0 flex justify-center relative perspective-[1000px]">
+                    <div class="relative w-64 h-64 glass rounded-full flex items-center justify-center float-fast transform rotate-y-12 rotate-x-12">
+                        <i class="fa-solid fa-shirt text-8xl text-white/80 drop-shadow-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass p-8 flex flex-col justify-between reveal">
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">ATEEF STORE</h3>
+                    <p class="text-gray-400 text-sm mb-6">Premium Digital Brand</p>
+                    
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-[#d4b895]"></div> Instagram Growth</li>
+                        <li class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-[#d4b895]"></div> YouTube Growth</li>
+                        <li class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-[#d4b895]"></div> Tournament Hosting</li>
+                        <li class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-[#d4b895]"></div> Tools & Mods</li>
+                    </ul>
+                </div>
+                <div class="mt-8 pt-6 border-t border-white/10">
+                    <p class="text-xs tracking-widest text-white/50 uppercase text-center">"Used by Gamers | Used by Creators"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="gaming">
+            <div class="glass p-8 relative overflow-hidden group reveal">
+                <div class="absolute inset-0 bg-gradient-to-br from-red-500/10 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl glass-btn flex items-center justify-center text-xl"><i class="fa-solid fa-gamepad"></i></div>
+                        <h2 class="text-3xl font-bold">BattleZoneX ATEEF</h2>
+                    </div>
+                    <p class="text-gray-400 mb-6">Professional BGMI & Free Fire Tournaments.</p>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li><i class="fa-solid fa-check text-[#d4b895] mr-2"></i> Real Matches</li>
+                        <li><i class="fa-solid fa-check text-[#d4b895] mr-2"></i> Free & Paid entries</li>
+                        <li><i class="fa-solid fa-check text-[#d4b895] mr-2"></i> Sunday Big Tournament</li>
+                    </ul>
+                    <a href="https://ateefstore.github.io/Battlezonexateef-/" target="_blank" class="block w-full py-3 text-center glass-btn rounded-xl font-bold hover:bg-white/10 transition">Join Tournament</a>
+                </div>
+            </div>
+
+            <div class="glass p-8 flex flex-col justify-center space-y-6 reveal">
+                <h2 class="text-3xl font-bold mb-2">Premium Apps</h2>
+                
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex justify-between items-center cursor-pointer" onclick="window.open('https://ateefstore.blogspot.com/2025/03/ateef-store-app.html', '_blank')">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-brands fa-android text-2xl text-[#d4b895]"></i>
+                        <div>
+                            <h4 class="font-bold">Official App</h4>
+                            <p class="text-xs text-gray-400">Download ATEEF STORE</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-download"></i>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex justify-between items-center cursor-pointer" onclick="window.open('https://ateefstore.blogspot.com/2025/03/memes-vip-by-ateef.html', '_blank')">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-film text-2xl text-[#d4b895]"></i>
+                        <div>
+                            <h4 class="font-bold">Movie App</h4>
+                            <p class="text-xs text-gray-400">Try Memes VIP Now</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-8" id="websites">
+            <h2 class="text-2xl font-bold mb-6 reveal">Digital Ecosystem</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 reveal">
+                
+                <script>
+                    const sites = [
+                        { name: "AS Growth", url: "https://ateefstore.github.io/ASGrowth/", icon: "fa-chart-line" },
+                        { name: "Web Tools", url: "https://ateefstore.github.io/Web/", icon: "fa-wrench" },
+                        { name: "Cafe Bukhara", url: "https://ateefstore.github.io/cafe-bukhara/", icon: "fa-mug-hot" },
+                        { name: "Particles", url: "https://ateefstore.github.io/Particles/", icon: "fa-sparkles" },
+                        { name: "GC", url: "https://ateefstore.github.io/gc/", icon: "fa-shield" },
+                        { name: "Info", url: "https://ateefstore.github.io/Info/", icon: "fa-circle-info" },
+                        { name: "Help", url: "https://ateefstore.github.io/Help/", icon: "fa-life-ring" },
+                        { name: "Offer", url: "https://ateefstore.github.io/offer/", icon: "fa-tags" },
+                        { name: "GTA", url: "https://ateefstore.github.io/gta/", icon: "fa-car" },
+                        { name: "Alert", url: "https://ateefstore.github.io/Alert/", icon: "fa-bell" },
+                        { name: "Tools", url: "https://ateefkhan26.github.io/Tools-/", icon: "fa-toolbox" }
+                    ];
+
+                    sites.forEach(site => {
+                        document.write(`
+                            <a href="${site.url}" target="_blank" class="glass p-6 flex flex-col items-center justify-center text-center gap-3 hover:-translate-y-2 transition duration-300 group">
+                                <i class="fa-solid ${site.icon} text-2xl text-gray-400 group-hover:text-[#d4b895] transition"></i>
+                                <span class="font-medium text-sm">${site.name}</span>
+                            </a>
+                        `);
+                    });
+                </script>
+            </div>
+        </div>
+
+        <div class="glass p-8 flex flex-col md:flex-row items-center justify-between reveal mt-8">
+            <div class="mb-6 md:mb-0 text-center md:text-left">
+                <h2 class="text-2xl font-bold">Join the Community</h2>
+                <p class="text-gray-400 text-sm">Connect with creators, gamers, and developers.</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="https://t.me/+NdkRWR1ogbZhYTJl" target="_blank" class="w-14 h-14 rounded-full glass-btn flex items-center justify-center text-xl hover:shadow-[0_0_20px_#0088cc] hover:text-[#0088cc] transition-all"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://t.me/ateefkhan26" target="_blank" class="w-14 h-14 rounded-full glass-btn flex items-center justify-center text-xl hover:shadow-[0_0_20px_#0088cc] hover:text-[#0088cc] transition-all"><i class="fa-solid fa-paper-plane"></i></a>
+                <a href="https://youtube.com/@ateefstore" target="_blank" class="w-14 h-14 rounded-full glass-btn flex items-center justify-center text-xl hover:shadow-[0_0_20px_#ff0000] hover:text-[#ff0000] transition-all"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://superprofile.bio/ateefstore" target="_blank" class="w-14 h-14 rounded-full glass-btn flex items-center justify-center text-xl hover:shadow-[0_0_20px_#d4b895] hover:text-[#d4b895] transition-all"><i class="fa-solid fa-user-astronaut"></i></a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-12 pb-12 text-center text-sm text-gray-500 reveal">
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent mx-auto mb-8"></div>
+        <p class="font-medium tracking-wider text-gray-300">Powered by ATEEF STORE</p>
+        <p class="mt-2 text-xs">Digital Empire by Ateef Khan &copy; 2026</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+            
+            // Trigger immediately for items currently in view
+            setTimeout(() => {
+                reveals.forEach(reveal => {
+                    if (reveal.getBoundingClientRect().top < window.innerHeight) {
+                        reveal.classList.add('active');
+                    }
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
